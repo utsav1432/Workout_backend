@@ -20,6 +20,14 @@ const app = express();
 // middleware
 app.use(express.json());
 
+// In backend
+app.use(cors({
+  origin: '*', // For development
+  // origin: 'https://your-frontend.com', // For production
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use((req, res, next) => {
     console.log(req.path, req.method);
     next();
