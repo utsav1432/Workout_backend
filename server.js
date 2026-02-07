@@ -21,7 +21,7 @@ const app = express();
 app.use(express.json());
 
 // In backend
-app.use(cors({
+app.use(express.cors({
   origin: '*', // For development
   // origin: 'https://your-frontend.com', // For production
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
